@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cyber-cyan: #00ffcc;
+  --color-matrix-green: #00ff66;
+  --color-circuit-amber: #ffaa00;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0a0a0f;
+    --foreground: #e2e8f0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    /* Set up custom scrollbar for HUD feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 255, 204, 0.3);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 255, 204, 0.6);
+    }
+  }
+
+  /* GPU-accelerate all fixed/absolute overlays for smooth compositing */
+  .fixed,
+  [class*="fixed"] {
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Layout constraints for HUD overlays */
+  .section-panel {
+    @apply w-full min-h-screen flex relative;
+  }
+  
+  .hud-overlay {
+    @apply max-w-7xl mx-auto px-6 pt-32 pb-24;
+  }
+}
+
+@layer utilities {
+  .glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5), 0 0 20px rgba(0, 255, 204, 0.3);
+  }
+  
+  .glow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.5), 0 0 20px rgba(0, 255, 102, 0.3);
+  }
+  
+  .glow-amber {
+    text-shadow: 0 0 10px rgba(255, 170, 0, 0.5), 0 0 20px rgba(255, 170, 0, 0.3);
+  }
+
+  .border-glow-cyan {
+    box-shadow: inset 0 -1px 10px rgba(0, 255, 204, 0.1);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-float-up {
+    animation: float-up 1.5s ease-in-out infinite;
+  }
+  
+  .animate-shadow-pulse {
+    animation: shadow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.6), inset 0 0 10px rgba(0, 255, 204, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 5px rgba(0, 255, 204, 0.2), inset 0 0 2px rgba(0, 255, 204, 0.1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+@keyframes float-up {
+  0%, 100% {
+    transform: translateY(2px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
 }
