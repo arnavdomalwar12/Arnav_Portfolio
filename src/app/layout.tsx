@@ -19,6 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://arnavdoms.tech"),
   title: "Arnav Domalwar — Electronics & CS Engineer",
   description:
     "Interactive 3D portfolio of Arnav Domalwar showcasing expertise in IoT, Embedded Systems, Robotics, AI/ML & Computer Vision, Full-Stack Web Development, and 3D CAD.",
@@ -33,6 +34,14 @@ export const metadata: Metadata = {
     "ESP32",
     "Portfolio",
   ],
+  openGraph: {
+    title: "Arnav Domalwar — Electronics & CS Engineer",
+    description:
+      "Interactive 3D portfolio showcasing IoT, Embedded Systems, Robotics, AI/ML & Computer Vision, and Full-Stack projects.",
+    url: "https://arnavdoms.tech",
+    siteName: "Arnav Domalwar Portfolio",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
