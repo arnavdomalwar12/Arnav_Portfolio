@@ -7,19 +7,19 @@ An interactive 3D portfolio built with **Next.js 16**, **React 19**, **Three.js 
 ## Screenshots
 
 ### Home — 3D Hero & Orbiting Drone
-![Home Page](docs/screenshots/home.png)
+![Home Page](docs/screenshots/home.jpg)
 
 ### Work — Real GitHub & Resume Projects
-![Work Page](docs/screenshots/work.png)
+![Work Page](docs/screenshots/work.jpg)
 
 ### Experience & Education — Scroll-Drawn Timeline
-![Experience Page](docs/screenshots/experience.png)
+![Experience Page](docs/screenshots/experience.jpg)
 
 ### About — Core Competencies & Capabilities
-![About Page](docs/screenshots/about.png)
+![About Page](docs/screenshots/about.jpg)
 
 ### Resume — Interactive CV & PDF Download
-![Resume Page](docs/screenshots/resume.png)
+![Resume Page](docs/screenshots/resume.jpg)
 
 ---
 
